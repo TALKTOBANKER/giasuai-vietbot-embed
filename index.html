@@ -6,37 +6,34 @@
 <title>Gia sư AI - Study Mate</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#172554;background:linear-gradient(160deg,#dbeafe 0%,#e0e7ff 45%,#f5d0fe 100%);min-height:100dvh;padding:14px 12px 20px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#172554;background:linear-gradient(160deg,#dbeafe,#ede9fe 55%,#fce7f3);min-height:100dvh;padding:18px 14px 28px}
 .wrap{max-width:720px;margin:0 auto;animation:rise .7s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 header{text-align:center;padding:10px 6px 14px;animation:rise .7s .08s ease both}
 h1{margin:0;font-size:clamp(24px,6vw,36px);line-height:1.2;overflow-wrap:anywhere}
 .sub{margin:8px 0 0;font-size:clamp(15px,4vw,18px);color:#3730a3}
-.card{background:rgba(255,255,255,.92);border-radius:22px;box-shadow:0 16px 40px rgba(49,46,129,.22);padding:10px;animation:rise .7s .16s ease both}
+.card{background:rgba(255,255,255,.92);border-radius:22px;box-shadow:0 16px 40px rgba(49,46,129,.22);padding:12px}
 .chat{width:100%;height:min(62dvh,640px);min-height:420px;border:0;border-radius:16px;display:block;background:#fff}
-.sandbox{margin-top:14px;background:rgba(255,255,255,.92);border-radius:22px;box-shadow:0 16px 40px rgba(49,46,129,.18);padding:16px;animation:rise .7s .24s ease both}
+.sandbox{margin-top:14px;background:rgba(255,255,255,.92);border-radius:22px;box-shadow:0 16px 40px rgba(49,46,129,.18);padding:16px}
 .sandbox h2{margin:0 0 10px;font-size:18px}
-textarea{width:100%;min-height:96px;resize:vertical;border:2px solid #c7d2fe;border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+textarea{width:100%;min-height:96px;resize:vertical;border:2px solid #c7d2fe;border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.45}
 textarea:focus{outline:3px solid #a5b4fc;border-color:#6366f1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{border:1px solid #a5b4fc;background:#eef2ff;color:#312e81;border-radius:999px;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.chip{border:1px solid #a5b4fc;background:#eef2ff;color:#312e81;border-radius:999px;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer}
+.imageGuide{margin:12px 0;padding:14px 16px;background:#fffbeb;border:2px solid #f59e0b;border-left:7px solid #f59e0b;border-radius:14px;color:#78350f;font-size:16px;font-weight:650;line-height:1.55}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.filebtn,.send{min-height:52px;border-radius:14px;padding:12px 16px;font:inherit;font-size:16px;font-weight:650;cursor:pointer;text-align:center}
-.filebtn{flex:1 1 150px;background:#fff;color:#3730a3;border:2px dashed #818cf8}
-.send{flex:2 1 190px;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;border:0;box-shadow:0 8px 20px rgba(99,102,241,.35)}
-input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-#fileName{width:100%;font-size:14px;color:#475569;overflow-wrap:anywhere}
-#toast{display:none;margin-top:12px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:12px;padding:12px;line-height:1.45;overflow-wrap:anywhere}
+.send{flex:1 1 190px;min-height:52px;border-radius:14px;padding:12px 16px;font:inherit;font-size:16px;font-weight:700;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;border:0;box-shadow:0 8px 20px rgba(79,70,229,.35);cursor:pointer}
+#toast{display:none;margin-top:12px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}
 #toast.show{display:block}
 .hint{font-size:14px;color:#475569;line-height:1.45;margin:10px 0 0}
-@media(max-width:420px){.chat{height:58dvh;min-height:400px}.filebtn,.send{flex-basis:100%}}
+@media(max-width:420px){.chat{height:58dvh;min-height:400px}.send{flex-basis:100%}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header><h1>Gia sư AI - Study Mate</h1><p class="sub">Em gái miền Tây sẵn sàng giúp bạn học</p></header>
 <section class="card" aria-label="Khung chat VietBot">
-<iframe id="chatFrame" class="chat" title="Trợ lý VietBot" src="https://live.vietbot.vn/embeddable_bot.html?site-endpoint=0%2B8nUuZ9tM41e211RwoVl%2Blqk%2BycSvS%2Fu3omg%2BmZAfHVnZvM23q8166VthSBb%2BuBwd%2F%2Fr0IzO2CAxrBKnhfguT%2B0oY2pOTJdXBCxhHQT3lI%3D" allow="microphone; camera; autoplay; clipboard-read; clipboard-write"></iframe>
+<iframe id="chatFrame" class="chat" title="Trợ lý VietBot" src="https://live.vietbot.vn/embeddable_bot.html?token=68f0c9f0-aeb7-4d8d-92a2-cbcdb9d7eb7c&amp;locale=vi" allow="microphone; camera; clipboard-write" loading="eager"></iframe>
 </section>
 <section class="sandbox" aria-label="Ô gửi nội dung">
 <h2>Gửi bài cho VietBot</h2>
@@ -46,49 +43,34 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidde
 <button type="button" class="chip">Cho em ví dụ</button>
 <button type="button" class="chip">Ra 5 câu trắc nghiệm</button>
 </div>
+<div class="imageGuide" role="note">Gửi ảnh: bấm nút hình ảnh ở góc trái phía trên ô Nhập tin nhắn trong khung chat VietBot, rồi chọn ảnh. Khung chat không nhận dán ảnh.</div>
 <div class="row">
-<label class="filebtn" for="imageInput">Chọn ảnh</label>
-<input id="imageInput" type="file" accept="image/*">
 <button type="button" id="sendBtn" class="send">Gửi cho VietBot</button>
-<div id="fileName" aria-live="polite"></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-<p class="hint">Bấm Gửi để tự sao chép, rồi chạm giữ vào ô chat ở trên và chọn Dán để gửi cho VietBot.</p>
+<p class="hint">Bấm Gửi để tự sao chép chữ, rồi chạm giữ vào ô chat ở trên và chọn Dán để gửi cho VietBot.</p>
 </section>
 </main>
 <script>
 (function(){
-var input=document.getElementById('input'),file=document.getElementById('imageInput'),toast=document.getElementById('toast'),frame=document.getElementById('chatFrame'),fileName=document.getElementById('fileName');
+var input=document.getElementById('input'),toast=document.getElementById('toast'),frame=document.getElementById('chatFrame');
 var q=new URLSearchParams(location.search).get('q');
 if(q){input.value=q;}
 document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){input.value=b.textContent.trim();input.focus();});});
-file.addEventListener('change',function(){fileName.textContent=file.files&&file.files[0]?('Đã chọn ảnh: '+file.files[0].name):'';});
 function show(msg){toast.textContent=msg;toast.classList.add('show');}
 function goChat(){frame.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){try{frame.focus();}catch(e){}},450);}
-function toPngBlob(f){return new Promise(function(resolve,reject){if(f.type==='image/png'){resolve(f);return;}var img=new Image(),url=URL.createObjectURL(f);img.onload=function(){var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url);c.toBlob(function(b){b?resolve(b):reject(new Error('png'));},'image/png');};img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('image'));};img.src=url;});}
 document.getElementById('sendBtn').addEventListener('click',async function(){
-var text=input.value.trim(),f=file.files&&file.files[0];
-if(!text&&!f){show('Bạn hãy nhập nội dung hoặc chọn ảnh trước nhé.');input.focus();return;}
-var copiedText=false,copiedImage=false,imageUnsupported=false;
-if(f){
-if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){
-try{var png=await toPngBlob(f);await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);copiedImage=true;}
-catch(e){imageUnsupported=true;}
-}else{imageUnsupported=true;}
-}
-if(text&&!copiedImage){
-try{await navigator.clipboard.writeText(text);copiedText=true;}
-catch(e){
-var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{copiedText=document.execCommand('copy');}catch(_){}ta.remove();
-}
-}
-if(copiedImage&&text){show('Đã sao chép ảnh. Lưu ý: clipboard chỉ giữ một nội dung, nên phần chữ chưa được sao chép cùng lúc. Chạm giữ vào ô chat rồi chọn Dán để gửi ảnh, sau đó quay lại gửi phần chữ.');}
-else if(copiedImage){show('Đã sao chép, chạm giữ vào ô chat rồi chọn Dán để gửi');}
-else if(imageUnsupported&&copiedText){show('Trình duyệt chưa hỗ trợ sao chép ảnh vào clipboard. Đã sao chép phần chữ, chạm giữ vào ô chat rồi chọn Dán để gửi. Bạn hãy đính kèm ảnh trực tiếp trong khung chat nếu cần.');}
-else if(imageUnsupported){show('Trình duyệt chưa hỗ trợ sao chép ảnh vào clipboard. Bạn hãy đính kèm ảnh trực tiếp trong khung chat VietBot nhé.');}
-else if(copiedText){show('Đã sao chép, chạm giữ vào ô chat rồi chọn Dán để gửi');}
-else{show('Chưa sao chép được. Bạn hãy chạm giữ vào nội dung, chọn Sao chép, rồi dán vào ô chat nhé.');}
+var text=input.value.trim();
+if(!text){show('Hãy nhập chữ trước, hoặc dùng nút hình ảnh trong khung chat VietBot để gửi ảnh.');input.focus();return;}
+try{
+await navigator.clipboard.writeText(text);
+show('Đã sao chép chữ. Hãy chạm giữ vào ô chat ở trên và chọn Dán để gửi cho VietBot.');
 goChat();
+}catch(e){
+input.focus();input.select();
+try{document.execCommand('copy');show('Đã sao chép chữ. Hãy chạm giữ vào ô chat ở trên và chọn Dán để gửi cho VietBot.');goChat();}
+catch(e2){show('Chưa sao chép được. Hãy chạm giữ vào ô nhập, chọn Sao chép, rồi dán vào khung chat VietBot.');}
+}
 });
 })();
 </script>
